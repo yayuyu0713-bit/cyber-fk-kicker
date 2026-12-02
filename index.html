@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>CYBER FK STRIKER // 電脳魔球師</title>
+<meta name="description" content="指フリック・マウスドラッグで魔球を蹴り分けろ！能力カスタマイズ対応のサイバーパンク・フリーキックゲーム。">
+<meta property="og:title" content="CYBER FK STRIKER // 電脳魔球師">
+<meta property="og:description" content="弧を描いてカーブ、ﾋﾟﾀｯと止めて無回転！全11体の守護神を撃ち抜くフリーキックゲーム。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yayuyu0713-bit.github.io/cyber-fk-kicker/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CYBER FK STRIKER // 電脳魔球師">
+<meta name="twitter:description" content="弧を描いてカーブ、ﾋﾟﾀｯと止めて無回転！全11体の守護神を撃ち抜くフリーキックゲーム。">
 <style>
  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@500;700;900&display=swap');
 
@@ -2042,7 +2050,7 @@
  document.getElementById('share-btn').addEventListener('click', () => {
  const rankTitle = getRankTitle(score, goalsCount);
  const footTxt = kickerConfig.foot === 'left' ? '左足' : '右足';
- const text = `【CYBER FK STRIKER】\nキッカー: #${kickerConfig.number} (${footTxt})\nスコア: ${score.toLocaleString()} pts\n称号: 「${rankTitle}」\nゴール数: ${goalsCount}本 / 最高球速: ${maxSpeedGoal}km/h\n弧を描いてカーブ、ﾋﾟﾀｯと止めて無回転！ #CyberFKStriker`;
+ const text = `【CYBER FK STRIKER】\nキッカー: #${kickerConfig.number} (${footTxt})\nスコア: ${score.toLocaleString()} pts\n称号: 「${rankTitle}」\nゴール数: ${goalsCount}本 / 最高球速: ${maxSpeedGoal}km/h\n弧を描いてカーブ、ﾋﾟﾀｯと止めて無回転！ #CyberFKStriker\nhttps://yayuyu0713-bit.github.io/cyber-fk-kicker/`;
  const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
  window.open(url, '_blank', 'noopener,noreferrer');
  });
