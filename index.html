@@ -217,6 +217,32 @@
  box-shadow: 0 0 12px rgba(255, 230, 0, 0.2);
  }
 
+ /* Achievement Toast */
+ #ach-toast {
+ position: absolute;
+ top: 14%;
+ left: 50%;
+ transform: translate(-50%, -20px);
+ z-index: 35;
+ pointer-events: none;
+ opacity: 0;
+ transition: all 0.28s ease;
+ background: linear-gradient(90deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.96));
+ border: 2px solid var(--neon-yellow);
+ border-radius: 999px;
+ padding: 8px 18px;
+ font-size: 12px;
+ font-weight: 900;
+ color: var(--neon-yellow);
+ box-shadow: 0 0 24px rgba(255, 230, 0, 0.55);
+ white-space: nowrap;
+ }
+
+ #ach-toast.show {
+ opacity: 1;
+ transform: translate(-50%, 0);
+ }
+
  #tactical-banner {
  position: absolute;
  top: 23%;
@@ -370,7 +396,7 @@
  flex-direction: column;
  gap: 10px;
  width: 100%;
- max-width: 340px;
+ max-width: 350px;
  }
 
  .btn-row {
@@ -420,7 +446,7 @@
 
  /* Title Shot Guide Grid */
  .shot-guide-box {
- margin-top: 14px;
+ margin-top: 12px;
  width: 100%;
  max-width: 540px;
  background: rgba(8, 14, 28, 0.85);
@@ -479,7 +505,7 @@
  margin-bottom: 1px;
  }
 
- /* Kicker Custom Panel */
+ /* Modals */
  .custom-card {
  background: var(--panel-bg);
  border: 1px solid var(--border-glow);
@@ -506,6 +532,60 @@
  display: flex;
  justify-content: space-between;
  align-items: center;
+ }
+
+ /* Achievements List */
+ .ach-summary-bar {
+ background: rgba(15, 23, 42, 0.9);
+ border: 1px solid rgba(0, 255, 102, 0.45);
+ border-radius: 10px;
+ padding: 8px 12px;
+ margin: 10px 0;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ font-size: 12px;
+ }
+
+ .ach-list {
+ display: grid;
+ grid-template-columns: 1fr;
+ gap: 6px;
+ text-align: left;
+ max-height: 55vh;
+ overflow-y: auto;
+ padding-right: 4px;
+ }
+
+ .ach-item {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 8px;
+ background: rgba(15, 23, 42, 0.72);
+ border: 1px solid rgba(148, 163, 184, 0.2);
+ border-radius: 9px;
+ padding: 8px 10px;
+ font-size: 11px;
+ opacity: 0.72;
+ }
+
+ .ach-item.unlocked {
+ opacity: 1;
+ border-color: var(--neon-green);
+ background: rgba(0, 255, 102, 0.12);
+ box-shadow: 0 0 12px rgba(0, 255, 102, 0.18);
+ }
+
+ .ach-item strong {
+ display: block;
+ font-size: 12px;
+ color: #fff;
+ }
+
+ .ach-item span {
+ font-size: 10px;
+ color: #94a3b8;
  }
 
  /* Stats Allocation UI */
@@ -882,6 +962,8 @@
  <button id="sound-btn" type="button" aria-label="Toggle Sound">🔊 SFX: ON</button>
  <button id="pause-btn" class="hidden" type="button" aria-label="Pause Game">⏸ PAUSE</button>
 
+ <div id="ach-toast">🏆 実績解除！</div>
+
  <!-- HUD -->
  <div id="hud" class="hidden">
  <div class="hud-top">
@@ -936,6 +1018,7 @@
  <button class="cyber-btn" id="ability-btn" type="button" style="font-size:12px; padding:12px 8px; border-color:var(--neon-yellow); color:var(--neon-yellow);">📊 能力・スキル設定</button>
  <button class="cyber-btn secondary" id="custom-btn" type="button" style="font-size:12px; padding:12px 8px;">⚡ 見た目・背番号</button>
  </div>
+ <button class="cyber-btn" id="achievements-btn" type="button" style="font-size:12px; padding:10px; border-color:var(--neon-green); color:var(--neon-green);">🏆 実績一覧 (<span id="title-ach-count">0/28</span>)</button>
  </div>
 
  <div class="shot-guide-box">
@@ -980,7 +1063,7 @@
  <div class="btn-group" style="max-width: 100%;">
  <button class="cyber-btn" id="resume-btn" type="button">▶ RESUME (再開)</button>
  <button class="cyber-btn secondary" id="pause-restart-btn" type="button">↻ RESTART (最初から)</button>
- <button class="cyber-btn" id="pause-title-btn" type="button" style="border-color:#94a3b8; color:#cbd5e1; font-size:13px; padding:11px;">TITLE / KICKER CUSTOM</button>
+ <button class="cyber-btn" id="pause-title-btn" type="button" style="border-color:#94a3b8; color:#cbd5e1; font-size:13px; padding:11px;">TITLE / CUSTOM</button>
  </div>
  </div>
  </div>
@@ -989,7 +1072,7 @@
  <div id="ability-screen" class="overlay-screen hidden">
  <div class="custom-card">
  <h2 style="font-size: 18px; color: var(--neon-yellow); letter-spacing: 0.1em;">ABILITY &amp; SKILL</h2>
- <p style="font-size: 11px; color: #94a3b8; margin-top: 3px;">ゴールやハイスコアで獲得したポイントを能力やスキルに割り振ろう</p>
+ <p style="font-size: 11px; color: #94a3b8; margin-top: 3px;">黄色い的を射抜いてポイント獲得！実績達成で上限23PTまで拡張</p>
 
  <div class="custom-section">
  <div class="custom-section-title">
@@ -1066,6 +1149,19 @@
  </div>
  </div>
 
+ <!-- Achievements Modal -->
+ <div id="achievements-screen" class="overlay-screen hidden">
+ <div class="custom-card">
+ <h2 style="font-size: 18px; color: var(--neon-green); letter-spacing: 0.1em;">ACHIEVEMENTS // 実績</h2>
+ <div class="ach-summary-bar">
+ <span>達成数: <strong id="ach-progress-text" style="color:var(--neon-green);">0 / 28</strong></span>
+ <span id="ach-career-text" style="font-size:10.5px; color:#cbd5e1;">通算0G / 的当て0回</span>
+ </div>
+ <div class="ach-list" id="ach-list"></div>
+ <button class="cyber-btn" id="close-ach-btn" type="button" style="width: 100%; margin-top: 12px; border-color:var(--neon-green); color:var(--neon-green);">✔ 閉じる</button>
+ </div>
+ </div>
+
  <!-- Game Over Screen -->
  <div id="gameover-screen" class="overlay-screen hidden">
  <div class="result-panel">
@@ -1112,7 +1208,7 @@
  <button class="cyber-btn" id="save-video-btn" type="button" style="font-size:11px; padding:11px 8px; border-color:var(--neon-yellow); color:var(--neon-yellow);">📹 動画を保存</button>
  <button class="cyber-btn x-share" id="share-btn" type="button" style="font-size:11px; padding:11px 8px;">𝕏 結果をポストする</button>
  </div>
- <button class="cyber-btn secondary" id="to-title-btn" type="button" style="padding: 10px; font-size: 13px;">TITLE / KICKER CUSTOM</button>
+ <button class="cyber-btn secondary" id="to-title-btn" type="button" style="padding: 10px; font-size: 13px;">TITLE / CUSTOM</button>
  </div>
  </div>
  </div>
@@ -1157,7 +1253,7 @@
  const gain = this.ctx.createGain();
  const isHard = style === 'BULLET' || style === 'KNUCKLE';
  osc.type = isHard ? 'sawtooth' : 'triangle';
- osc.frequency.setValueAtTime(style === 'BULLET' ? 270 : style === 'KNUCKLE' ? 230 : 175, now);
+ osc.frequency.setValueAtTime(style === 'BULLET' ? 285 : style === 'KNUCKLE' ? 240 : 185, now);
  osc.frequency.exponentialRampToValueAtTime(36, now + (isHard ? 0.24 : 0.17));
  gain.gain.setValueAtTime(isHard ? 0.65 : 0.5, now);
  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
@@ -1266,7 +1362,7 @@
  const sfx = new SoundEngine();
 
  // ==========================================
- // 2. SKINS, STATS & 11 GUARDIAN BOSSES
+ // 2. SKINS, STATS, ACHIEVEMENTS & GK BOSSES
  // ==========================================
  const STRIKER_SKINS = [
  { id: 'cyan', name: 'CYBER CYAN', primary: '#00f3ff', secondary: '#0a1630', accent: '#ffffff', glow: '#00f3ff', rainbow: false },
@@ -1278,15 +1374,46 @@
  ];
 
  const STAT_DEFS = [
- { key: 'power', label: '⚡ パワー (キック力)', desc: '球速(km/h)がアップ＆遠距離でも伸びる' },
+ { key: 'power', label: '⚡ パワー (キック力)', desc: '球速(km/h)が大幅アップ＆遠距離でも伸びる' },
  { key: 'curve', label: '🌀 テクニック (変化量)', desc: 'カーブ曲率・縦ドライブ・無回転ブレが増幅' },
- { key: 'accuracy', label: '🎯 コントロール (精度)', desc: '狙いのブレを抑制し四隅を狙いやすくする' },
+ { key: 'accuracy', label: '🎯 コントロール (精度)', desc: '狙いのブレを抑制し黄色い的を狙いやすくする' },
  { key: 'vision', label: '👁️ 予測アイ (軌道ガイド)', desc: 'ドラッグ中の3D予測点線がより奥まで見える' },
  { key: 'mental', label: '🌬️ メンタル (耐風＆倍率)', desc: '後半の強風を軽減＆スコア倍率アップ' }
  ];
 
- const GOAL_MILESTONES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 23, 26]; // +17 pt
- const SCORE_MILESTONES = [10000, 25000, 50000, 100000, 180000, 300000]; // +6 pt (max 23 pt, never 28!)
+ const TARGET_MILESTONES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 23, 26]; // +17 pt via hitting yellow targets
+ const ACH_MILESTONES = [5, 10, 14, 18, 22, 26]; // +6 pt via achievements (max 23 pt!)
+
+ const ACHIEVEMENTS = [
+ { id: 'first_bullet', title: '⚡ 弾丸デビュー', desc: '弾丸ライナーで初ゴール' },
+ { id: 'first_knuckle', title: '🌊 ブレ球デビュー', desc: '無回転ブレ球で初ゴール' },
+ { id: 'first_curve', title: '🌀 魔球デビュー', desc: '魔球カーブで初ゴール' },
+ { id: 'first_outside', title: '✨ トリヴェラ使い', desc: 'アウトサイドカーブで初ゴール' },
+ { id: 'first_drive', title: '📉 ドライブ使い', desc: '縦回転ドライブで初ゴール' },
+ { id: 'first_grounder', title: '👟 頭脳派キッカー', desc: '壁下抜きグラウンダーで初ゴール' },
+ { id: 'first_chip', title: '🪶 技巧派チップ', desc: 'チップキックで初ゴール' },
+ { id: 'streak5_bullet', title: '⚡ 弾丸職人', desc: '弾丸ライナーで5連続ゴール' },
+ { id: 'streak5_knuckle', title: '🌊 無回転の鬼', desc: '無回転ブレ球で5連続ゴール' },
+ { id: 'streak5_curve', title: '🌀 カーブの魔術師', desc: '魔球カーブで5連続ゴール' },
+ { id: 'streak5_drive', title: '📉 ドライブマスター', desc: '縦回転ドライブで5連続ゴール' },
+ { id: 'streak5_grounder', title: '👟 足元ハンター', desc: '壁下抜きグラウンダーで5連続ゴール' },
+ { id: 'streak5_chip', title: '🪶 チップの貴公子', desc: 'チップキックで5連続ゴール' },
+ { id: 'all_styles_run', title: '🌈 七色のキッカー', desc: '1試合で被りなく全6球種(弾丸/無回転/カーブ/ドライブ/壁下抜き/チップ)ゴール' },
+ { id: 'total_10', title: '🔥 ストライカー見習い', desc: '通算10ゴール達成' },
+ { id: 'total_30', title: '🔥 ゴールハンター', desc: '通算30ゴール達成' },
+ { id: 'total_100', title: '🔥 電脳得点王', desc: '通算100ゴール達成' },
+ { id: 'style15_bullet', title: '⚡ 弾丸マニア', desc: '弾丸ライナーで通算15ゴール' },
+ { id: 'style15_knuckle', title: '🌊 ナックルマスター', desc: '無回転ブレ球で通算15ゴール' },
+ { id: 'style15_curve', title: '🌀 カーブマスター', desc: '魔球カーブで通算15ゴール' },
+ { id: 'style15_drive', title: '📉 ドライブ極', desc: '縦回転ドライブで通算15ゴール' },
+ { id: 'style15_grounder', title: '👟 グラウンダー極', desc: '壁下抜きで通算15ゴール' },
+ { id: 'style15_chip', title: '🪶 チップマスター', desc: 'チップキックで通算15ゴール' },
+ { id: 'target_10', title: '🎯 精密射撃', desc: '黄色い的を累計10回射抜く' },
+ { id: 'target_30', title: '🎯 スナイパー神', desc: '黄色い的を累計30回射抜く' },
+ { id: 'speed_180', title: '🚀 音速の壁突破', desc: '球速180km/h以上でゴール' },
+ { id: 'combo_10', title: '👑 連続コンボ王', desc: '1試合で10連続ゴール達成' },
+ { id: 'beat_omega', title: '🛡 オメガ撃破', desc: '最終守護神「伝説のオメガ・ゴッドハンド」からゴール' }
+ ];
 
  const GK_ARCHETYPES = [
  { rank: 'LV.1', title: '見習いドロイドGK', reaction: 0.34, speed: 3.1, reach: 0.56, color: '#38bdf8' },
@@ -1303,7 +1430,7 @@
  ];
 
  // ==========================================
- // 3. STATE & CONFIG
+ // 3. STATE & PERSISTENT PROGRESS
  // ==========================================
  const canvas = document.getElementById('gameCanvas');
  const ctx = canvas.getContext('2d');
@@ -1316,33 +1443,47 @@
 
  const STORAGE_CFG_KEY = 'cyber_fk_striker_cfg_v4';
  const STORAGE_LB_KEY = 'cyber_fk_striker_lb_v1';
- const STORAGE_BEST_KEY = 'cyber_fk_striker_best_score_v1';
- const STORAGE_CAREER_GOALS_KEY = 'cyber_fk_striker_career_goals_v1';
+ const STORAGE_PROG_KEY = 'cyber_fk_striker_prog_v1';
 
- let bestScoreEver = 0;
- let careerGoals = 0;
+ let progressData = {
+ careerGoals: 0,
+ careerTargets: 0,
+ bestScoreEver: 0,
+ styleGoals: { BULLET: 0, KNUCKLE: 0, CURVE: 0, DRIVE: 0, GROUNDER: 0, CHIP: 0, STRAIGHT: 0 },
+ unlockedAch: []
+ };
  try {
- bestScoreEver = parseInt(localStorage.getItem(STORAGE_BEST_KEY), 10) || 0;
- careerGoals = parseInt(localStorage.getItem(STORAGE_CAREER_GOALS_KEY), 10) || 0;
+ const savedP = JSON.parse(localStorage.getItem(STORAGE_PROG_KEY));
+ if (savedP) {
+ progressData.careerGoals = savedP.careerGoals || 0;
+ progressData.careerTargets = savedP.careerTargets || 0;
+ progressData.bestScoreEver = savedP.bestScoreEver || 0;
+ if (savedP.styleGoals) progressData.styleGoals = { ...progressData.styleGoals, ...savedP.styleGoals };
+ if (Array.isArray(savedP.unlockedAch)) progressData.unlockedAch = savedP.unlockedAch;
+ }
  } catch (e) {}
+
+ function saveProgressData() {
+ try { localStorage.setItem(STORAGE_PROG_KEY, JSON.stringify(progressData)); } catch (e) {}
+ }
 
  function getTotalAvailablePoints() {
  let pts = 0;
- for (const g of GOAL_MILESTONES) {
- if (careerGoals >= g) pts++;
+ for (const t of TARGET_MILESTONES) {
+ if (progressData.careerTargets >= t) pts++;
  }
- for (const m of SCORE_MILESTONES) {
- if (bestScoreEver >= m) pts++;
+ for (const a of ACH_MILESTONES) {
+ if (progressData.unlockedAch.length >= a) pts++;
  }
- return pts; // 0 start -> up to 17 via goals -> up to 23 via high scores
+ return pts; // 0 start -> up to 17 via yellow targets -> up to 23 via achievements!
  }
 
  function getNextUnlockText() {
- for (const g of GOAL_MILESTONES) {
- if (careerGoals < g) return `通算${g}ゴールで +1PT (現在${careerGoals})`;
+ for (const t of TARGET_MILESTONES) {
+ if (progressData.careerTargets < t) return `黄色い的 ${t}回命中で +1PT (現在${progressData.careerTargets})`;
  }
- for (const m of SCORE_MILESTONES) {
- if (bestScoreEver < m) return `ハイスコア ${m.toLocaleString()}で +1PT`;
+ for (const a of ACH_MILESTONES) {
+ if (progressData.unlockedAch.length < a) return `実績 ${a}個達成で +1PT (現在${progressData.unlockedAch.length})`;
  }
  return `全ボーナス解放済み！(MAX 23pt)`;
  }
@@ -1379,7 +1520,6 @@
  return sum;
  }
 
- // Clamp if somehow exceeding max
  while (getSpentPoints() > getTotalAvailablePoints()) {
  if (kickerConfig.wallMinusSkill) {
  kickerConfig.wallMinusSkill = false;
@@ -1396,7 +1536,7 @@
  updateKickerSummaryUI();
  }
 
- // States: 'TITLE', 'AIM', 'RUNUP', 'FLIGHT', 'RESULT_PAUSE', 'REPLAY', 'BEST_REPLAY', 'GAMEOVER'
+ // States
  let gameState = 'TITLE';
  let lastTime = 0;
  let globalTime = 0;
@@ -1410,6 +1550,9 @@
  let missCount = 0;
  let maxSpeedGoal = 0;
  let shotNumber = 0;
+ let runStyleSet = new Set();
+ let lastGoalStyle = null;
+ let sameStyleStreak = 0;
 
  // Stage Setup
  let goalZ = 24;
@@ -1455,10 +1598,10 @@
  };
 
  let bonusTarget = {
- active: false,
+ active: true,
  x: 2.6,
  y: 1.85,
- r: 0.52,
+ r: 0.48,
  hit: false
  };
 
@@ -1476,6 +1619,7 @@
  let shockwaves = [];
  let floatingTexts = [];
  let ambientParticles = [];
+ let toastTimer = 0;
 
  let stateTimer = 0;
  let phaseDuration = 0.6;
@@ -1483,7 +1627,6 @@
  let replayIndex = 0;
  let bestGoalSnapshot = null;
  let currentShotSnapshot = null;
- let lastShotOutcome = null;
  let isSavingCurrentReplay = false;
  let currentReplayRecorder = null;
 
@@ -1528,7 +1671,7 @@
  }
 
  // ==========================================
- // 5. SWIPE / DRAG ANALYZER (WITH ABILITY STATS!)
+ // 5. SWIPE / DRAG ANALYZER (HIGHER SPEEDS!)
  // ==========================================
  function analyzeSwipe(points, evalNowMs = performance.now()) {
  if (!points || points.length < 2) return null;
@@ -1595,27 +1738,27 @@
  else if (isKnuckle) style = 'KNUCKLE';
  else if (isBullet) style = 'BULLET';
 
- // Ability multipliers
  const powerLv = kickerConfig.stats.power;
  const curveLv = kickerConfig.stats.curve;
- const speedMult = 0.86 + powerLv * 0.05; // Lv0: 0.86x -> Lv5: 1.11x
- const curveMult = 0.65 + curveLv * 0.14; // Lv0: 0.65x -> Lv5: 1.35x
+ const speedMult = 0.92 + powerLv * 0.055; // Lv0: 0.92x -> Lv5: 1.195x!
+ const curveMult = 0.70 + curveLv * 0.14;
 
+ // Boosted base ball speeds!
  let baseSpeedKmh;
  if (style === 'BULLET') {
- baseSpeedKmh = Math.min(162, 132 + (effectiveSpeed - 1.45) * 24 + (straightDist / height) * 16);
+ baseSpeedKmh = Math.min(182, 152 + (effectiveSpeed - 1.45) * 26 + (straightDist / height) * 18);
  } else if (style === 'KNUCKLE') {
- baseSpeedKmh = Math.min(138, 112 + effectiveSpeed * 10);
+ baseSpeedKmh = Math.min(156, 130 + effectiveSpeed * 12);
  } else if (style === 'CURVE') {
- baseSpeedKmh = Math.max(84, Math.min(114, 84 + effectiveSpeed * 12));
+ baseSpeedKmh = Math.max(98, Math.min(132, 98 + effectiveSpeed * 14));
  } else if (style === 'DRIVE') {
- baseSpeedKmh = Math.min(126, 98 + effectiveSpeed * 12);
+ baseSpeedKmh = Math.min(144, 116 + effectiveSpeed * 14);
  } else if (style === 'GROUNDER') {
- baseSpeedKmh = Math.min(128, 102 + effectiveSpeed * 14);
+ baseSpeedKmh = Math.min(148, 122 + effectiveSpeed * 15);
  } else if (style === 'CHIP') {
- baseSpeedKmh = Math.max(66, Math.min(86, 66 + effectiveSpeed * 20));
+ baseSpeedKmh = Math.max(78, Math.min(100, 78 + effectiveSpeed * 22));
  } else {
- baseSpeedKmh = Math.min(130, 94 + effectiveSpeed * 16);
+ baseSpeedKmh = Math.min(150, 114 + effectiveSpeed * 18);
  }
  const speedKmh = Math.round(baseSpeedKmh * speedMult);
 
@@ -1653,25 +1796,25 @@
  }
 
  let ax = 0;
- let ay = -9.6;
+ let ay = -9.8;
  if (style === 'CURVE') {
- ax = curveDir * (5.6 + curveStrength * 8.8) * curveMult;
- ay = -12.4 - (curveLv * 0.25);
+ ax = curveDir * (6.2 + curveStrength * 9.5) * curveMult;
+ ay = -13.0 - (curveLv * 0.3);
  } else if (style === 'BULLET') {
  ax = curveDir * curveStrength * 1.0;
  ay = -4.2;
  } else if (style === 'KNUCKLE') {
  ax = 0;
- ay = -14.8;
+ ay = -15.5;
  } else if (style === 'DRIVE') {
  ax = curveDir * curveStrength * 2.2 * curveMult;
- ay = -15.8 - curveLv * 0.85;
+ ay = -16.8 - curveLv * 0.9;
  } else if (style === 'GROUNDER') {
  ax = curveDir * curveStrength * 1.8 * curveMult;
  ay = -2.2;
  } else if (style === 'CHIP') {
  ax = curveDir * curveStrength * 1.4;
- ay = -13.2;
+ ay = -13.5;
  }
 
  const isOutside = style === 'CURVE' && (
@@ -1707,7 +1850,86 @@
  }
 
  // ==========================================
- // 6. INPUT HANDLERS (FLICK / DRAG)
+ // 6. ACHIEVEMENT UNLOCK ENGINE
+ // ==========================================
+ function showAchievementToast(title) {
+ const toast = document.getElementById('ach-toast');
+ toast.textContent = `🏆 実績解除: ${title}`;
+ toast.classList.add('show');
+ toastTimer = 2.6;
+ }
+
+ function unlockAchievement(id) {
+ if (progressData.unlockedAch.includes(id)) return false;
+ progressData.unlockedAch.push(id);
+ const ach = ACHIEVEMENTS.find(a => a.id === id);
+ if (ach) showAchievementToast(ach.title);
+ saveProgressData();
+ updateKickerSummaryUI();
+ return true;
+ }
+
+ function evaluateGoalAchievements(shotInfo) {
+ const prevPts = getTotalAvailablePoints();
+
+ // First goals
+ if (shotInfo.style === 'BULLET') unlockAchievement('first_bullet');
+ if (shotInfo.style === 'KNUCKLE') unlockAchievement('first_knuckle');
+ if (shotInfo.style === 'CURVE') unlockAchievement('first_curve');
+ if (shotInfo.isOutside) unlockAchievement('first_outside');
+ if (shotInfo.style === 'DRIVE') unlockAchievement('first_drive');
+ if (shotInfo.style === 'GROUNDER') unlockAchievement('first_grounder');
+ if (shotInfo.style === 'CHIP') unlockAchievement('first_chip');
+
+ // 5-in-a-row same style
+ if (sameStyleStreak >= 5) {
+ if (shotInfo.style === 'BULLET') unlockAchievement('streak5_bullet');
+ if (shotInfo.style === 'KNUCKLE') unlockAchievement('streak5_knuckle');
+ if (shotInfo.style === 'CURVE') unlockAchievement('streak5_curve');
+ if (shotInfo.style === 'DRIVE') unlockAchievement('streak5_drive');
+ if (shotInfo.style === 'GROUNDER') unlockAchievement('streak5_grounder');
+ if (shotInfo.style === 'CHIP') unlockAchievement('streak5_chip');
+ }
+
+ // All 6 unique styles in one run
+ if (['BULLET', 'KNUCKLE', 'CURVE', 'DRIVE', 'GROUNDER', 'CHIP'].every(st => runStyleSet.has(st))) {
+ unlockAchievement('all_styles_run');
+ }
+
+ // Career totals
+ if (progressData.careerGoals >= 10) unlockAchievement('total_10');
+ if (progressData.careerGoals >= 30) unlockAchievement('total_30');
+ if (progressData.careerGoals >= 100) unlockAchievement('total_100');
+
+ // Per-style career 15
+ if (progressData.styleGoals.BULLET >= 15) unlockAchievement('style15_bullet');
+ if (progressData.styleGoals.KNUCKLE >= 15) unlockAchievement('style15_knuckle');
+ if (progressData.styleGoals.CURVE >= 15) unlockAchievement('style15_curve');
+ if (progressData.styleGoals.DRIVE >= 15) unlockAchievement('style15_drive');
+ if (progressData.styleGoals.GROUNDER >= 15) unlockAchievement('style15_grounder');
+ if (progressData.styleGoals.CHIP >= 15) unlockAchievement('style15_chip');
+
+ // Target hits, speed, combo, Omega GK
+ if (progressData.careerTargets >= 10) unlockAchievement('target_10');
+ if (progressData.careerTargets >= 30) unlockAchievement('target_30');
+ if (shotInfo.speedKmh >= 180) unlockAchievement('speed_180');
+ if (combo >= 10) unlockAchievement('combo_10');
+ if (currentGK.rank === 'OMEGA') unlockAchievement('beat_omega');
+
+ const newPts = getTotalAvailablePoints();
+ if (newPts > prevPts) {
+ floatingTexts.push({
+ x: ball.x, y: ball.y + 0.95, z: goalZ,
+ text: `🔓 ABILITY +${newPts - prevPts} PT! (計${newPts}pt)`,
+ color: '#ffe600',
+ life: 1.8, maxLife: 1.8
+ });
+ updateKickerSummaryUI();
+ }
+ }
+
+ // ==========================================
+ // 7. INPUT HANDLERS (FLICK / DRAG)
  // ==========================================
  const swipeGuideEl = document.getElementById('swipe-guide');
  const bottomPrompt = document.getElementById('bottom-prompt');
@@ -1777,7 +1999,7 @@
  canvas.addEventListener('touchcancel', () => { isDragging = false; dragPoints = []; liveAnalysis = null; });
 
  // ==========================================
- // 7. UI & KICKER CUSTOMIZATION
+ // 8. UI, MODALS & CUSTOMIZATION
  // ==========================================
  function updateKickerSummaryUI() {
  const footTxt = kickerConfig.foot === 'left' ? '左利き' : '右利き';
@@ -1785,6 +2007,29 @@
  const totalPts = getTotalAvailablePoints();
  const spent = getSpentPoints();
  document.getElementById('summary-text').textContent = `#${kickerConfig.number} / ${footTxt} / 能力${spent}/${totalPts}pt${wallTag}`;
+ document.getElementById('title-ach-count').textContent = `${progressData.unlockedAch.length}/${ACHIEVEMENTS.length}`;
+ }
+
+ function renderAchievementsModal() {
+ document.getElementById('ach-progress-text').textContent = `${progressData.unlockedAch.length} / ${ACHIEVEMENTS.length}`;
+ document.getElementById('ach-career-text').textContent = `通算${progressData.careerGoals}G / 的当て${progressData.careerTargets}回`;
+ const listEl = document.getElementById('ach-list');
+ listEl.innerHTML = '';
+ ACHIEVEMENTS.forEach(ach => {
+ const unlocked = progressData.unlockedAch.includes(ach.id);
+ const div = document.createElement('div');
+ div.className = 'ach-item' + (unlocked ? ' unlocked' : '');
+ div.innerHTML = `
+ <div>
+ <strong>${ach.title}</strong>
+ <span>${ach.desc}</span>
+ </div>
+ <div style="font-size:12px; font-weight:900; color:${unlocked ? 'var(--neon-green)' : '#64748b'};">
+ ${unlocked ? '✔ 解除' : '🔒'}
+ </div>
+ `;
+ listEl.appendChild(div);
+ });
  }
 
  function renderStatsUI() {
@@ -1794,7 +2039,6 @@
 
  document.getElementById('rem-pts').textContent = rem;
  document.getElementById('max-pts').textContent = totalPts;
-
  document.getElementById('unlock-hint').textContent = getNextUnlockText();
 
  const listEl = document.getElementById('stats-list');
@@ -1869,7 +2113,6 @@
  });
 
  function renderCustomModal() {
- renderStatsUI();
  document.getElementById('foot-left-btn').classList.toggle('selected', kickerConfig.foot === 'left');
  document.getElementById('foot-right-btn').classList.toggle('selected', kickerConfig.foot === 'right');
  document.getElementById('jersey-num-input').value = kickerConfig.number;
@@ -1976,8 +2219,19 @@
  });
  document.getElementById('close-custom-btn').addEventListener('click', () => {
  sfx.init(); sfx.playTap();
- document.getElementById('ability-screen').classList.add('hidden');
  document.getElementById('custom-screen').classList.add('hidden');
+ document.getElementById('title-screen').classList.remove('hidden');
+ });
+
+ document.getElementById('achievements-btn').addEventListener('click', () => {
+ sfx.init(); sfx.playTap();
+ renderAchievementsModal();
+ document.getElementById('title-screen').classList.add('hidden');
+ document.getElementById('achievements-screen').classList.remove('hidden');
+ });
+ document.getElementById('close-ach-btn').addEventListener('click', () => {
+ sfx.init(); sfx.playTap();
+ document.getElementById('achievements-screen').classList.add('hidden');
  document.getElementById('title-screen').classList.remove('hidden');
  });
 
@@ -2088,7 +2342,7 @@
  updateKickerSummaryUI();
 
  // ==========================================
- // 8. MATCH & SHOT FLOW
+ // 9. MATCH & SHOT FLOW
  // ==========================================
  function startNewGame() {
  resizeCanvas();
@@ -2099,6 +2353,9 @@
  missCount = 0;
  maxSpeedGoal = 0;
  shotNumber = 0;
+ runStyleSet = new Set();
+ lastGoalStyle = null;
+ sameStyleStreak = 0;
 
  particles = [];
  shockwaves = [];
@@ -2111,7 +2368,9 @@
 
  document.getElementById('result-card-preview-wrap').classList.add('hidden');
  document.getElementById('title-screen').classList.add('hidden');
+ document.getElementById('ability-screen').classList.add('hidden');
  document.getElementById('custom-screen').classList.add('hidden');
+ document.getElementById('achievements-screen').classList.add('hidden');
  document.getElementById('gameover-screen').classList.add('hidden');
  document.getElementById('pause-screen').classList.add('hidden');
  document.getElementById('pause-btn').classList.remove('hidden');
@@ -2129,7 +2388,6 @@
  dragPoints = [];
  liveAnalysis = null;
  pendingShot = null;
- lastShotOutcome = null;
  tacticalBanner.classList.remove('active');
 
  const gkIdx = Math.min(GK_ARCHETYPES.length - 1, Math.floor((shotNumber - 1) / 2));
@@ -2199,11 +2457,21 @@
  flash: 0
  };
 
+ // Yellow target always spawns across 6 possible positions (top corners, bottom corners, center-top, center-low)
+ const targetSpots = [
+ { x: -(GOAL_W * 0.5 - 0.72), y: GOAL_H - 0.55 },
+ { x: (GOAL_W * 0.5 - 0.72), y: GOAL_H - 0.55 },
+ { x: -(GOAL_W * 0.5 - 0.80), y: 0.58 },
+ { x: (GOAL_W * 0.5 - 0.80), y: 0.58 },
+ { x: 0, y: GOAL_H - 0.50 },
+ { x: 0, y: 0.55 }
+ ];
+ const pickT = targetSpots[Math.floor(Math.random() * targetSpots.length)];
  bonusTarget = {
- active: shotNumber >= 2 && Math.random() < 0.72,
- x: (Math.random() < 0.5 ? -1 : 1) * (GOAL_W * 0.5 - 0.75),
- y: 1.75 + Math.random() * 0.25,
- r: 0.48,
+ active: true,
+ x: pickT.x,
+ y: pickT.y,
+ r: 0.50,
  hit: false
  };
 
@@ -2257,12 +2525,11 @@
  showBanner(`🎯 ストレート ${s.speedKmh} km/h`, '');
  }
 
- const speedMs = (s.speedKmh / 3.6) * 1.05;
+ const speedMs = (s.speedKmh / 3.6) * 1.12;
  const flightTime = goalZ / speedMs;
 
- // Apply Mental Wind Resistance & Accuracy Spread
  const mentalLv = kickerConfig.stats.mental;
- const windResist = 1 - mentalLv * 0.17; // Lv5 -> only 15% wind effect
+ const windResist = 1 - mentalLv * 0.17;
  ball.ax = s.ax + windX * 0.55 * windResist;
  ball.ay = s.ay;
 
@@ -2312,7 +2579,7 @@
  }
 
  // ==========================================
- // 9. COLLISION, SCORING & REPLAY
+ // 10. COLLISION, SCORING & REPLAY
  // ==========================================
  function spawnBurst(x, y, z, color, count) {
  for (let i = 0; i < count; i++) {
@@ -2349,20 +2616,25 @@
  combo++;
  if (combo > maxCombo) maxCombo = combo;
  goalsCount++;
- const prevPts = getTotalAvailablePoints();
- careerGoals++;
- try { localStorage.setItem(STORAGE_CAREER_GOALS_KEY, String(careerGoals)); } catch (e) {}
- const newPts = getTotalAvailablePoints();
- if (newPts > prevPts) {
- floatingTexts.push({
- x: ball.x, y: ball.y + 0.95, z: goalZ,
- text: `🔓 ABILITY +1 PT! (計${newPts}pt)`,
- color: '#ffe600',
- life: 1.7, maxLife: 1.7
- });
- updateKickerSummaryUI();
- }
  if (ball.speedKmh > maxSpeedGoal) maxSpeedGoal = ball.speedKmh;
+
+ // Update career progress & streaks
+ progressData.careerGoals++;
+ progressData.styleGoals[ball.shotStyle] = (progressData.styleGoals[ball.shotStyle] || 0) + 1;
+ runStyleSet.add(ball.shotStyle);
+ if (lastGoalStyle === ball.shotStyle) sameStyleStreak++;
+ else { lastGoalStyle = ball.shotStyle; sameStyleStreak = 1; }
+
+ if (ball.hitTarget) {
+ progressData.careerTargets++;
+ }
+ saveProgressData();
+
+ evaluateGoalAchievements({
+ style: ball.shotStyle,
+ isOutside: ball.isOutside,
+ speedKmh: ball.speedKmh
+ });
 
  let basePts = 1000;
  if (ball.shotStyle === 'BULLET') basePts += 450;
@@ -2376,14 +2648,13 @@
  const isCorner = Math.abs(ball.x) > GOAL_W * 0.34 && ball.y > GOAL_H * 0.62;
  if (isCorner) basePts += 500;
 
- const mentalMult = 1 + kickerConfig.stats.mental * 0.08; // up to 1.40x
+ const mentalMult = 1 + kickerConfig.stats.mental * 0.08;
  const totalAdded = Math.round((basePts + Math.round(ball.speedKmh * 3)) * combo * mentalMult);
  score += totalAdded;
 
- const label = ball.hitTarget ? 'BULLSEYE GOAL!' : isCorner ? 'TOP CORNER GOAL!' : 'GOAL!!';
+ const label = ball.hitTarget ? '🎯 TARGET GOAL!' : isCorner ? 'TOP CORNER GOAL!' : 'GOAL!!';
  sfx.playGoal(isCorner || ball.hitTarget);
 
- lastShotOutcome = { type: label, points: totalAdded, color: '#00ff66' };
  floatingTexts.push({
  x: ball.x, y: ball.y + 0.45, z: goalZ,
  text: `${label} +${totalAdded}`,
@@ -2408,11 +2679,12 @@
  function handleShotMissed(reasonText) {
  missCount++;
  combo = 0;
+ lastGoalStyle = null;
+ sameStyleStreak = 0;
  glitchTimer = 0.45;
  shakeIntensity = 14;
  sfx.playBlocked();
 
- lastShotOutcome = { type: reasonText, points: 0, color: '#ff007f' };
  floatingTexts.push({
  x: ball.x, y: Math.min(GOAL_H + 0.5, ball.y + 0.4), z: ball.z,
  text: reasonText,
@@ -2459,7 +2731,7 @@
  }
 
  // ==========================================
- // 10. RANK, LEADERBOARD, CARD & VIDEO SAVE
+ // 11. RANK, LEADERBOARD, CARD & VIDEO SAVE
  // ==========================================
  function getRankTitle(finalScore, totalGoals) {
  if (finalScore >= 300000) return '伝説のオメガ・魔球王';
@@ -2503,11 +2775,11 @@
  bottomPrompt.style.display = 'none';
  tacticalBanner.classList.remove('active');
 
- if (score > bestScoreEver) {
- bestScoreEver = score;
- try { localStorage.setItem(STORAGE_BEST_KEY, String(bestScoreEver)); } catch (e) {}
- updateKickerSummaryUI();
+ if (score > progressData.bestScoreEver) {
+ progressData.bestScoreEver = score;
+ saveProgressData();
  }
+ updateKickerSummaryUI();
 
  const rankTitle = getRankTitle(score, goalsCount);
  const footTxt = kickerConfig.foot === 'left' ? '左足' : '右足';
@@ -2546,7 +2818,7 @@
  const footTxt = kickerConfig.foot === 'left' ? 'LEFT FOOT' : 'RIGHT FOOT';
  g.fillStyle = '#ff007f';
  g.font = '700 14px "Orbitron", sans-serif';
- g.fillText(`PLAYER #${kickerConfig.number} // ${footTxt} // ${skin.name}`, 34, 78);
+ g.fillText(`PLAYER #${kickerConfig.number} // ${footTxt} // ACH ${progressData.unlockedAch.length}/${ACHIEVEMENTS.length}`, 34, 78);
 
  g.fillStyle = '#ffe600';
  g.font = '900 44px "Orbitron", sans-serif';
@@ -2731,10 +3003,15 @@
  });
 
  // ==========================================
- // 11. UPDATE LOOP
+ // 12. UPDATE LOOP
  // ==========================================
  function update(dt) {
  globalTime += dt;
+
+ if (toastTimer > 0) {
+ toastTimer -= dt;
+ if (toastTimer <= 0) document.getElementById('ach-toast').classList.remove('show');
+ }
 
  if (isDragging && gameState === 'AIM') {
  liveAnalysis = analyzeSwipe(dragPoints, performance.now());
@@ -2847,10 +3124,10 @@
  }
 
  if (bonusTarget.active && !bonusTarget.hit && prevZ <= goalZ - 0.25 && ball.z >= goalZ - 0.25) {
- if (Math.hypot(ball.x - bonusTarget.x, ball.y - bonusTarget.y) <= bonusTarget.r + 0.18) {
+ if (Math.hypot(ball.x - bonusTarget.x, ball.y - bonusTarget.y) <= bonusTarget.r + 0.20) {
  bonusTarget.hit = true;
  ball.hitTarget = true;
- spawnBurst(bonusTarget.x, bonusTarget.y, goalZ, '#ffe600', 24);
+ spawnBurst(bonusTarget.x, bonusTarget.y, goalZ, '#ffe600', 26);
  }
  }
 
@@ -2942,7 +3219,7 @@
  }
 
  // ==========================================
- // 12. RENDER PIPELINE
+ // 13. RENDER PIPELINE
  // ==========================================
  function drawStadium() {
  const skyGrad = ctx.createLinearGradient(0, 0, 0, height * 0.55);
@@ -3053,13 +3330,13 @@
  const trR = bonusTarget.r * tp.scale;
  ctx.strokeStyle = '#ffe600';
  ctx.shadowColor = '#ffe600';
- ctx.lineWidth = 2.5;
+ ctx.lineWidth = 2.8;
  ctx.beginPath(); ctx.arc(tp.sx, tp.sy, trR, 0, Math.PI * 2); ctx.stroke();
  ctx.beginPath(); ctx.arc(tp.sx, tp.sy, trR * 0.55, 0, Math.PI * 2); ctx.stroke();
  ctx.fillStyle = '#ffe600';
  ctx.font = '900 10px "Orbitron", sans-serif';
  ctx.textAlign = 'center';
- ctx.fillText('+800', tp.sx, tp.sy + 3);
+ ctx.fillText('+PT', tp.sx, tp.sy + 3);
  }
  }
  ctx.restore();
@@ -3373,11 +3650,10 @@
  const color = liveAnalysis ? (styleColors[liveAnalysis.style] || skin.primary) : skin.primary;
 
  ctx.save();
- // 3D Trajectory Preview controlled by Vision Lv (0..5)
  const visionLv = kickerConfig.stats.vision;
  const previewFrac = [0, 0.25, 0.42, 0.60, 0.78, 0.98][visionLv] || 0;
  if (liveAnalysis && previewFrac > 0) {
- const speedMs = (liveAnalysis.speedKmh / 3.6) * 1.05;
+ const speedMs = (liveAnalysis.speedKmh / 3.6) * 1.12;
  const flightTime = goalZ / speedMs;
  const windResist = 1 - kickerConfig.stats.mental * 0.17;
  const ax = liveAnalysis.ax + windX * 0.55 * windResist;
@@ -3407,7 +3683,6 @@
  ctx.globalAlpha = 1;
  }
 
- // Drawn Finger / Mouse Path
  ctx.strokeStyle = color;
  ctx.shadowColor = color;
  ctx.shadowBlur = isMobilePerf ? 0 : 12;
