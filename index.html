@@ -418,24 +418,35 @@
  background: rgba(8, 14, 28, 0.85);
  border: 1px solid rgba(0, 243, 255, 0.35);
  border-radius: 14px;
- padding: 12px 14px;
+ padding: 10px 14px;
  text-align: left;
  box-shadow: 0 0 20px rgba(0, 243, 255, 0.12);
  }
 
- .shot-guide-title {
+ .shot-guide-toggle {
+ pointer-events: auto;
+ width: 100%;
+ background: transparent;
+ border: none;
+ font-family: 'Orbitron', 'Noto Sans JP', sans-serif;
  font-size: 11px;
  color: var(--neon-cyan);
  font-weight: 900;
  letter-spacing: 0.1em;
- margin-bottom: 8px;
  text-align: center;
+ cursor: pointer;
+ padding: 2px 0;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ gap: 6px;
  }
 
  .shot-guide-grid {
  display: grid;
  grid-template-columns: repeat(2, 1fr);
  gap: 6px;
+ margin-top: 8px;
  }
 
  @media (max-width: 480px) {
@@ -465,9 +476,9 @@
  background: var(--panel-bg);
  border: 1px solid var(--border-glow);
  border-radius: 16px;
- padding: 18px;
+ padding: 16px;
  width: 100%;
- max-width: 520px;
+ max-width: 540px;
  box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
  max-height: 92vh;
  overflow-y: auto;
@@ -484,6 +495,113 @@
  letter-spacing: 0.1em;
  margin-bottom: 6px;
  font-weight: 700;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ }
+
+ /* Stats Allocation UI */
+ .points-banner {
+ background: rgba(15, 23, 42, 0.92);
+ border: 1px solid rgba(255, 230, 0, 0.5);
+ border-radius: 10px;
+ padding: 8px 12px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 8px;
+ margin-bottom: 8px;
+ font-size: 11px;
+ }
+
+ .stat-row {
+ display: grid;
+ grid-template-columns: 1fr auto auto;
+ align-items: center;
+ gap: 8px;
+ background: rgba(15, 23, 42, 0.75);
+ border: 1px solid rgba(255, 255, 255, 0.1);
+ border-radius: 9px;
+ padding: 7px 10px;
+ margin-bottom: 6px;
+ }
+
+ .stat-info strong {
+ font-size: 11.5px;
+ display: block;
+ color: #fff;
+ }
+
+ .stat-info span {
+ font-size: 9.5px;
+ color: #94a3b8;
+ }
+
+ .stat-pips {
+ display: flex;
+ gap: 3px;
+ }
+
+ .stat-pip {
+ width: 12px;
+ height: 14px;
+ border-radius: 3px;
+ background: rgba(30, 41, 59, 0.9);
+ border: 1px solid rgba(148, 163, 184, 0.35);
+ }
+
+ .stat-pip.filled {
+ background: var(--neon-cyan);
+ border-color: #fff;
+ box-shadow: 0 0 8px var(--neon-cyan);
+ }
+
+ .stat-ctrl {
+ display: flex;
+ gap: 4px;
+ }
+
+ .stat-btn {
+ pointer-events: auto;
+ width: 28px;
+ height: 28px;
+ border-radius: 7px;
+ border: 1px solid var(--border-glow);
+ background: rgba(8, 14, 28, 0.9);
+ color: var(--neon-cyan);
+ font-size: 15px;
+ font-weight: 900;
+ cursor: pointer;
+ }
+
+ .stat-btn:disabled {
+ opacity: 0.3;
+ cursor: not-allowed;
+ }
+
+ .skill-toggle-btn {
+ pointer-events: auto;
+ width: 100%;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding: 9px 12px;
+ border-radius: 10px;
+ border: 1.5px solid rgba(148, 163, 184, 0.35);
+ background: rgba(15, 23, 42, 0.85);
+ color: #cbd5e1;
+ font-family: 'Orbitron', 'Noto Sans JP', sans-serif;
+ font-size: 11.5px;
+ font-weight: 700;
+ cursor: pointer;
+ transition: all 0.18s;
+ }
+
+ .skill-toggle-btn.active {
+ border-color: var(--neon-green);
+ background: rgba(0, 255, 102, 0.16);
+ color: #fff;
+ box-shadow: 0 0 14px rgba(0, 255, 102, 0.35);
  }
 
  .foot-toggle {
@@ -494,7 +612,7 @@
 
  .foot-btn {
  pointer-events: auto;
- padding: 10px;
+ padding: 9px;
  border-radius: 10px;
  border: 2px solid rgba(148, 163, 184, 0.3);
  background: rgba(15, 23, 42, 0.85);
@@ -548,8 +666,8 @@
 
  .num-step-btn {
  pointer-events: auto;
- width: 40px;
- height: 40px;
+ width: 38px;
+ height: 38px;
  border-radius: 10px;
  border: 1px solid var(--border-glow);
  background: rgba(15, 23, 42, 0.9);
@@ -561,14 +679,14 @@
 
  .num-input {
  pointer-events: auto;
- width: 72px;
- height: 40px;
+ width: 68px;
+ height: 38px;
  border-radius: 10px;
  border: 2px solid var(--neon-yellow);
  background: rgba(4, 6, 13, 0.95);
  color: var(--neon-yellow);
  font-family: 'Orbitron', sans-serif;
- font-size: 19px;
+ font-size: 18px;
  font-weight: 900;
  text-align: center;
  outline: none;
@@ -583,7 +701,7 @@
 
  .num-preset-btn {
  pointer-events: auto;
- padding: 5px 10px;
+ padding: 4px 9px;
  border-radius: 8px;
  border: 1px solid rgba(148, 163, 184, 0.35);
  background: rgba(15, 23, 42, 0.8);
@@ -602,28 +720,22 @@
 
  .skin-grid {
  display: grid;
- grid-template-columns: repeat(2, 1fr);
- gap: 8px;
- }
-
- @media (min-width: 480px) {
- .skin-grid {
  grid-template-columns: repeat(3, 1fr);
- }
+ gap: 6px;
  }
 
  .skin-option {
  pointer-events: auto;
  background: rgba(15, 23, 42, 0.85);
  border: 2px solid rgba(148, 163, 184, 0.25);
- border-radius: 12px;
- padding: 9px 8px;
+ border-radius: 10px;
+ padding: 8px 6px;
  cursor: pointer;
  transition: all 0.2s;
  display: flex;
  flex-direction: column;
  align-items: center;
- gap: 5px;
+ gap: 4px;
  }
 
  .skin-option.selected {
@@ -633,16 +745,16 @@
  }
 
  .skin-swatch {
- width: 28px;
- height: 28px;
+ width: 24px;
+ height: 24px;
  border-radius: 50%;
  border: 2px solid #fff;
  }
 
  .skin-name {
- font-size: 10px;
+ font-size: 9.5px;
  font-weight: 700;
- letter-spacing: 0.04em;
+ letter-spacing: 0.03em;
  }
 
  /* Result Card */
@@ -807,17 +919,23 @@
 
  <div class="kicker-preview-pill" id="title-kicker-summary">
  <span>⚽ MY KICKER:</span>
- <strong id="summary-text" style="color:var(--neon-yellow);">#10 / 右利き / CYBER CYAN</strong>
+ <strong id="summary-text" style="color:var(--neon-yellow);">#10 / 右利き / 能力0/0pt</strong>
  </div>
 
  <div class="btn-group">
  <button class="cyber-btn" id="start-btn" type="button">▶ KICK OFF (START)</button>
- <button class="cyber-btn secondary" id="custom-btn" type="button">⚡ KICKER CUSTOM (選手設定)</button>
+ <div class="btn-row">
+ <button class="cyber-btn" id="ability-btn" type="button" style="font-size:12px; padding:12px 8px; border-color:var(--neon-yellow); color:var(--neon-yellow);">📊 能力・スキル設定</button>
+ <button class="cyber-btn secondary" id="custom-btn" type="button" style="font-size:12px; padding:12px 8px;">⚡ 見た目・背番号</button>
+ </div>
  </div>
 
  <div class="shot-guide-box">
- <div class="shot-guide-title">🎮 蹴り分け操作ガイド（指フリック / マウスドラッグ）</div>
- <div class="shot-guide-grid">
+ <button type="button" class="shot-guide-toggle" id="shot-guide-toggle">
+ <span>🎮 蹴り分け操作ガイド（タップで開く）</span>
+ <span id="shot-guide-arrow">▼</span>
+ </button>
+ <div class="shot-guide-grid hidden" id="shot-guide-grid">
  <div class="shot-guide-item">
  <strong style="color:#ffe600;">⚡ 弾丸ライナー（超高速・直進）</strong>
  最後まで止めずに素早くまっすぐ振り抜く！
@@ -859,10 +977,40 @@
  </div>
  </div>
 
- <!-- Kicker Custom Modal -->
+ <!-- Ability & Skill Modal -->
+ <div id="ability-screen" class="overlay-screen hidden">
+ <div class="custom-card">
+ <h2 style="font-size: 18px; color: var(--neon-yellow); letter-spacing: 0.1em;">ABILITY &amp; SKILL</h2>
+ <p style="font-size: 11px; color: #94a3b8; margin-top: 3px;">ゴールやハイスコアで獲得したポイントを能力やスキルに割り振ろう</p>
+
+ <div class="custom-section">
+ <div class="custom-section-title">
+ <span>📊 能力値・スキル振り分け</span>
+ <button type="button" id="reset-stats-btn" style="pointer-events:auto; background:rgba(255,0,127,0.2); border:1px solid #ff007f; color:#fff; border-radius:6px; padding:2px 8px; font-size:10px; cursor:pointer;">リセット</button>
+ </div>
+ <div class="points-banner">
+ <div>
+ <span style="color:#94a3b8;">残りPT:</span>
+ <strong id="rem-pts" style="color:var(--neon-yellow); font-size:16px;">0</strong>
+ <span style="color:#64748b;">/ <span id="max-pts">0</span> PT</span>
+ </div>
+ <div id="unlock-hint" style="font-size:10px; color:#00f3ff; text-align:right;"></div>
+ </div>
+ <div id="stats-list"></div>
+ <button type="button" class="skill-toggle-btn" id="wall-skill-btn">
+ <span>🧱 スキル: ウォールブレイカー (壁の枚数 常に-1)</span>
+ <span id="wall-skill-cost" style="color:var(--neon-yellow);">3 PT [OFF]</span>
+ </button>
+ </div>
+
+ <button class="cyber-btn" id="close-ability-btn" type="button" style="width: 100%; margin-top: 14px; border-color:var(--neon-yellow); color:var(--neon-yellow);">✔ 決定して戻る</button>
+ </div>
+ </div>
+
+ <!-- Kicker Appearance Modal -->
  <div id="custom-screen" class="overlay-screen hidden">
  <div class="custom-card">
- <h2 style="font-size: 18px; color: var(--neon-cyan); letter-spacing: 0.1em;">KICKER &amp; UNIFORM CUSTOM</h2>
+ <h2 style="font-size: 18px; color: var(--neon-cyan); letter-spacing: 0.1em;">KICKER APPEARANCE</h2>
  <p style="font-size: 11px; color: #94a3b8; margin-top: 3px;">利き足・背番号・ユニフォーム柄・ネオンカラーを設定</p>
 
  <div class="custom-section">
@@ -1110,7 +1258,7 @@
  const sfx = new SoundEngine();
 
  // ==========================================
- // 2. SKINS & 11 GUARDIAN BOSS ARCHETYPES
+ // 2. SKINS, STATS & 11 GUARDIAN BOSSES
  // ==========================================
  const STRIKER_SKINS = [
  { id: 'cyan', name: 'CYBER CYAN', primary: '#00f3ff', secondary: '#0a1630', accent: '#ffffff', glow: '#00f3ff', rainbow: false },
@@ -1120,6 +1268,17 @@
  { id: 'purple', name: 'PHANTOM PURPLE', primary: '#c026d3', secondary: '#1c0930', accent: '#f472b6', glow: '#e879f9', rainbow: false },
  { id: 'prism', name: 'PRISM RAINBOW', primary: '#00f3ff', secondary: '#0f172a', accent: '#ffe600', glow: '#ff007f', rainbow: true }
  ];
+
+ const STAT_DEFS = [
+ { key: 'power', label: '⚡ パワー (キック力)', desc: '球速(km/h)がアップ＆遠距離でも伸びる' },
+ { key: 'curve', label: '🌀 テクニック (変化量)', desc: 'カーブ曲率・縦ドライブ・無回転ブレが増幅' },
+ { key: 'accuracy', label: '🎯 コントロール (精度)', desc: '狙いのブレを抑制し四隅を狙いやすくする' },
+ { key: 'vision', label: '👁️ 予測アイ (軌道ガイド)', desc: 'ドラッグ中の3D予測点線がより奥まで見える' },
+ { key: 'mental', label: '🌬️ メンタル (耐風＆倍率)', desc: '後半の強風を軽減＆スコア倍率アップ' }
+ ];
+
+ const GOAL_MILESTONES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 23, 26]; // +17 pt
+ const SCORE_MILESTONES = [10000, 25000, 50000, 100000, 180000, 300000]; // +6 pt (max 23 pt, never 28!)
 
  const GK_ARCHETYPES = [
  { rank: 'LV.1', title: '見習いドロイドGK', reaction: 0.34, speed: 3.1, reach: 0.56, color: '#38bdf8' },
@@ -1147,14 +1306,46 @@
  let FOCAL_LEN = 520;
  const isMobilePerf = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (window.innerWidth <= 768);
 
- const STORAGE_CFG_KEY = 'cyber_fk_striker_cfg_v2';
+ const STORAGE_CFG_KEY = 'cyber_fk_striker_cfg_v4';
  const STORAGE_LB_KEY = 'cyber_fk_striker_lb_v1';
+ const STORAGE_BEST_KEY = 'cyber_fk_striker_best_score_v1';
+ const STORAGE_CAREER_GOALS_KEY = 'cyber_fk_striker_career_goals_v1';
+
+ let bestScoreEver = 0;
+ let careerGoals = 0;
+ try {
+ bestScoreEver = parseInt(localStorage.getItem(STORAGE_BEST_KEY), 10) || 0;
+ careerGoals = parseInt(localStorage.getItem(STORAGE_CAREER_GOALS_KEY), 10) || 0;
+ } catch (e) {}
+
+ function getTotalAvailablePoints() {
+ let pts = 0;
+ for (const g of GOAL_MILESTONES) {
+ if (careerGoals >= g) pts++;
+ }
+ for (const m of SCORE_MILESTONES) {
+ if (bestScoreEver >= m) pts++;
+ }
+ return pts; // 0 start -> up to 17 via goals -> up to 23 via high scores
+ }
+
+ function getNextUnlockText() {
+ for (const g of GOAL_MILESTONES) {
+ if (careerGoals < g) return `通算${g}ゴールで +1PT (現在${careerGoals})`;
+ }
+ for (const m of SCORE_MILESTONES) {
+ if (bestScoreEver < m) return `ハイスコア ${m.toLocaleString()}で +1PT`;
+ }
+ return `全ボーナス解放済み！(MAX 23pt)`;
+ }
 
  let kickerConfig = {
  foot: 'right',
  number: 10,
  skinId: 'cyan',
- pattern: 'stripe' // 'stripe' | 'chevron' | 'sash' | 'circuit'
+ pattern: 'stripe',
+ stats: { power: 0, curve: 0, accuracy: 0, vision: 0, mental: 0 },
+ wallMinusSkill: false
  };
  try {
  const saved = JSON.parse(localStorage.getItem(STORAGE_CFG_KEY));
@@ -1163,8 +1354,34 @@
  if (saved.number >= 1 && saved.number <= 99) kickerConfig.number = parseInt(saved.number, 10);
  if (STRIKER_SKINS.some(s => s.id === saved.skinId)) kickerConfig.skinId = saved.skinId;
  if (['stripe', 'chevron', 'sash', 'circuit'].includes(saved.pattern)) kickerConfig.pattern = saved.pattern;
+ if (saved.stats) {
+ STAT_DEFS.forEach(d => {
+ const val = parseInt(saved.stats[d.key], 10);
+ if (!isNaN(val)) kickerConfig.stats[d.key] = Math.max(0, Math.min(5, val));
+ });
+ }
+ kickerConfig.wallMinusSkill = !!saved.wallMinusSkill;
  }
  } catch (e) {}
+
+ function getSpentPoints() {
+ let sum = 0;
+ STAT_DEFS.forEach(d => { sum += (kickerConfig.stats[d.key] || 0); });
+ if (kickerConfig.wallMinusSkill) sum += 3;
+ return sum;
+ }
+
+ // Clamp if somehow exceeding max
+ while (getSpentPoints() > getTotalAvailablePoints()) {
+ if (kickerConfig.wallMinusSkill) {
+ kickerConfig.wallMinusSkill = false;
+ } else {
+ const keys = STAT_DEFS.map(d => d.key).reverse();
+ for (const k of keys) {
+ if (kickerConfig.stats[k] > 0) { kickerConfig.stats[k]--; break; }
+ }
+ }
+ }
 
  function saveKickerConfig() {
  try { localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(kickerConfig)); } catch (e) {}
@@ -1303,7 +1520,7 @@
  }
 
  // ==========================================
- // 5. SWIPE / DRAG ANALYZER (FAITHFUL TO DRAWN PATH!)
+ // 5. SWIPE / DRAG ANALYZER (WITH ABILITY STATS!)
  // ==========================================
  function analyzeSwipe(points, evalNowMs = performance.now()) {
  if (!points || points.length < 2) return null;
@@ -1314,7 +1531,6 @@
  const straightDist = Math.hypot(dx, dy);
  if (straightDist < 32 || dy > -14) return null;
 
- // Compute path length, peak Y, and speeds
  let pathLen = 0;
  let maxInstantSpeed = 0;
  let minY = p0.y;
@@ -1337,7 +1553,6 @@
  const effectiveSpeed = avgActiveSpeed * 0.65 + maxInstantSpeed * 0.35;
  const holdMs = Math.max(0, evalNowMs - p1.t);
 
- // Signed perpendicular deviation from line p0 -> p1
  let maxAbsDev = 0;
  let dominantSign = 0;
  for (let i = 1; i < points.length - 1; i++) {
@@ -1352,7 +1567,7 @@
  }
 
  const bulgeRatio = maxAbsDev / Math.max(85, straightDist);
- const curveDir = dominantSign; // +1: bulge left -> bends right (+X), -1: bulge right -> bends left (-X)
+ const curveDir = dominantSign;
  const curveStrength = Math.min(1.0, Math.max(0, (maxAbsDev - 10) / 80));
 
  const hookDownDist = p1.y - minY;
@@ -1372,35 +1587,38 @@
  else if (isKnuckle) style = 'KNUCKLE';
  else if (isBullet) style = 'BULLET';
 
- let speedKmh;
- if (style === 'BULLET') {
- speedKmh = Math.round(Math.min(164, 134 + (effectiveSpeed - 1.45) * 24 + (straightDist / height) * 16));
- } else if (style === 'KNUCKLE') {
- speedKmh = Math.round(Math.min(138, 114 + effectiveSpeed * 10));
- } else if (style === 'CURVE') {
- speedKmh = Math.round(Math.max(86, Math.min(116, 86 + effectiveSpeed * 12)));
- } else if (style === 'DRIVE') {
- speedKmh = Math.round(Math.min(126, 98 + effectiveSpeed * 12));
- } else if (style === 'GROUNDER') {
- speedKmh = Math.round(Math.min(128, 102 + effectiveSpeed * 14));
- } else if (style === 'CHIP') {
- speedKmh = Math.round(Math.max(68, Math.min(88, 68 + effectiveSpeed * 22)));
- } else {
- speedKmh = Math.round(Math.min(130, 94 + effectiveSpeed * 16));
- }
+ // Ability multipliers
+ const powerLv = kickerConfig.stats.power;
+ const curveLv = kickerConfig.stats.curve;
+ const speedMult = 0.86 + powerLv * 0.05; // Lv0: 0.86x -> Lv5: 1.11x
+ const curveMult = 0.65 + curveLv * 0.14; // Lv0: 0.65x -> Lv5: 1.35x
 
- // Faithful mapping to the goal on screen!
+ let baseSpeedKmh;
+ if (style === 'BULLET') {
+ baseSpeedKmh = Math.min(162, 132 + (effectiveSpeed - 1.45) * 24 + (straightDist / height) * 16);
+ } else if (style === 'KNUCKLE') {
+ baseSpeedKmh = Math.min(138, 112 + effectiveSpeed * 10);
+ } else if (style === 'CURVE') {
+ baseSpeedKmh = Math.max(84, Math.min(114, 84 + effectiveSpeed * 12));
+ } else if (style === 'DRIVE') {
+ baseSpeedKmh = Math.min(126, 98 + effectiveSpeed * 12);
+ } else if (style === 'GROUNDER') {
+ baseSpeedKmh = Math.min(128, 102 + effectiveSpeed * 14);
+ } else if (style === 'CHIP') {
+ baseSpeedKmh = Math.max(66, Math.min(86, 66 + effectiveSpeed * 20));
+ } else {
+ baseSpeedKmh = Math.min(130, 94 + effectiveSpeed * 16);
+ }
+ const speedKmh = Math.round(baseSpeedKmh * speedMult);
+
  const gL = project(-GOAL_W * 0.5, 0, goalZ);
  const gR = project(GOAL_W * 0.5, 0, goalZ);
  const gScreenW = Math.max(120, gR.sx - gL.sx);
  const gCenterX = (gL.sx + gR.sx) * 0.5;
 
- // 1) Where the finger ended relative to the visible goal on screen
  const screenEndGoalX = ((p1.x - gCenterX) / (gScreenW * 0.5)) * (GOAL_W * 0.5);
- // 2) Relative horizontal drag direction from start to end
  const relDragGoalX = (dx / (gScreenW * 0.78)) * (GOAL_W * 0.5);
 
- // Blend: if user drags upward near/into the goal area, trust screen endpoint more; if flicking at bottom, blend both
  const gTopY = project(0, GOAL_H, goalZ).sy;
  const gBotY = project(0, 0, goalZ).sy;
  const closenessToGoal = Math.max(0, Math.min(1, 1 - (p1.y - gBotY) / (height * 0.45)));
@@ -1408,7 +1626,6 @@
  let targetX = screenEndGoalX * endWeight + relDragGoalX * (1 - endWeight);
  targetX = Math.max(-5.2, Math.min(5.2, targetX));
 
- // Height: blend endpoint height on goal + vertical drag distance
  const vertRef = isDriveHook ? (p0.y - minY) : Math.abs(dy);
  const vertRatio = Math.min(1.35, vertRef / (height * 0.38));
  const dragTargetY = 0.24 + vertRatio * (GOAL_H * 0.90);
@@ -1430,8 +1647,8 @@
  let ax = 0;
  let ay = -9.6;
  if (style === 'CURVE') {
- ax = curveDir * (6.2 + curveStrength * 9.5);
- ay = -12.8;
+ ax = curveDir * (5.6 + curveStrength * 8.8) * curveMult;
+ ay = -12.4 - (curveLv * 0.25);
  } else if (style === 'BULLET') {
  ax = curveDir * curveStrength * 1.0;
  ay = -4.2;
@@ -1439,10 +1656,10 @@
  ax = 0;
  ay = -14.8;
  } else if (style === 'DRIVE') {
- ax = curveDir * curveStrength * 2.2;
- ay = -18.5;
+ ax = curveDir * curveStrength * 2.2 * curveMult;
+ ay = -15.8 - curveLv * 0.85;
  } else if (style === 'GROUNDER') {
- ax = curveDir * curveStrength * 1.8;
+ ax = curveDir * curveStrength * 1.8 * curveMult;
  ay = -2.2;
  } else if (style === 'CHIP') {
  ax = curveDir * curveStrength * 1.4;
@@ -1555,13 +1772,96 @@
  // 7. UI & KICKER CUSTOMIZATION
  // ==========================================
  function updateKickerSummaryUI() {
- const skin = STRIKER_SKINS.find(s => s.id === kickerConfig.skinId) || STRIKER_SKINS[0];
  const footTxt = kickerConfig.foot === 'left' ? '左利き' : '右利き';
- const patNames = { stripe: '縦縞', chevron: 'サイバーV', sash: 'タスキ', circuit: '電脳回路' };
- document.getElementById('summary-text').textContent = `#${kickerConfig.number} / ${footTxt} / ${patNames[kickerConfig.pattern] || '縦縞'} / ${skin.name}`;
+ const wallTag = kickerConfig.wallMinusSkill ? ' / 壁-1' : '';
+ const totalPts = getTotalAvailablePoints();
+ const spent = getSpentPoints();
+ document.getElementById('summary-text').textContent = `#${kickerConfig.number} / ${footTxt} / 能力${spent}/${totalPts}pt${wallTag}`;
  }
 
+ function renderStatsUI() {
+ const totalPts = getTotalAvailablePoints();
+ const spent = getSpentPoints();
+ const rem = totalPts - spent;
+
+ document.getElementById('rem-pts').textContent = rem;
+ document.getElementById('max-pts').textContent = totalPts;
+
+ document.getElementById('unlock-hint').textContent = getNextUnlockText();
+
+ const listEl = document.getElementById('stats-list');
+ listEl.innerHTML = '';
+ STAT_DEFS.forEach(def => {
+ const val = kickerConfig.stats[def.key] || 0;
+ const row = document.createElement('div');
+ row.className = 'stat-row';
+
+ let pipsHtml = '';
+ for (let i = 0; i < 5; i++) {
+ pipsHtml += `<div class="stat-pip${i < val ? ' filled' : ''}"></div>`;
+ }
+
+ row.innerHTML = `
+ <div class="stat-info">
+ <strong>${def.label} <span style="color:var(--neon-yellow); display:inline;">Lv.${val}</span></strong>
+ <span>${def.desc}</span>
+ </div>
+ <div class="stat-pips">${pipsHtml}</div>
+ <div class="stat-ctrl">
+ <button type="button" class="stat-btn" data-act="minus" data-key="${def.key}" ${val <= 0 ? 'disabled' : ''}>−</button>
+ <button type="button" class="stat-btn" data-act="plus" data-key="${def.key}" ${val >= 5 || rem <= 0 ? 'disabled' : ''}>＋</button>
+ </div>
+ `;
+ listEl.appendChild(row);
+ });
+
+ listEl.querySelectorAll('.stat-btn').forEach(btn => {
+ btn.addEventListener('click', () => {
+ sfx.init(); sfx.playTap();
+ const k = btn.dataset.key;
+ const act = btn.dataset.act;
+ const curRem = getTotalAvailablePoints() - getSpentPoints();
+ if (act === 'plus' && kickerConfig.stats[k] < 5 && curRem > 0) {
+ kickerConfig.stats[k]++;
+ } else if (act === 'minus' && kickerConfig.stats[k] > 0) {
+ kickerConfig.stats[k]--;
+ }
+ saveKickerConfig();
+ renderStatsUI();
+ });
+ });
+
+ const skillBtn = document.getElementById('wall-skill-btn');
+ const skillCostEl = document.getElementById('wall-skill-cost');
+ skillBtn.classList.toggle('active', kickerConfig.wallMinusSkill);
+ skillCostEl.textContent = kickerConfig.wallMinusSkill ? '3 PT [ON]' : (rem >= 3 ? '3 PT [OFF]' : '3 PT (不足)');
+ skillCostEl.style.color = kickerConfig.wallMinusSkill ? 'var(--neon-green)' : (rem >= 3 ? 'var(--neon-yellow)' : '#64748b');
+ }
+
+ document.getElementById('wall-skill-btn').addEventListener('click', () => {
+ sfx.init(); sfx.playTap();
+ const rem = getTotalAvailablePoints() - getSpentPoints();
+ if (kickerConfig.wallMinusSkill) {
+ kickerConfig.wallMinusSkill = false;
+ saveKickerConfig();
+ renderStatsUI();
+ } else if (rem >= 3) {
+ kickerConfig.wallMinusSkill = true;
+ saveKickerConfig();
+ renderStatsUI();
+ }
+ });
+
+ document.getElementById('reset-stats-btn').addEventListener('click', () => {
+ sfx.init(); sfx.playTap();
+ STAT_DEFS.forEach(d => { kickerConfig.stats[d.key] = 0; });
+ kickerConfig.wallMinusSkill = false;
+ saveKickerConfig();
+ renderStatsUI();
+ });
+
  function renderCustomModal() {
+ renderStatsUI();
  document.getElementById('foot-left-btn').classList.toggle('selected', kickerConfig.foot === 'left');
  document.getElementById('foot-right-btn').classList.toggle('selected', kickerConfig.foot === 'right');
  document.getElementById('jersey-num-input').value = kickerConfig.number;
@@ -1640,6 +1940,26 @@
  });
  });
 
+ document.getElementById('shot-guide-toggle').addEventListener('click', () => {
+ sfx.init(); sfx.playTap();
+ const grid = document.getElementById('shot-guide-grid');
+ const arrow = document.getElementById('shot-guide-arrow');
+ const isHidden = grid.classList.toggle('hidden');
+ arrow.textContent = isHidden ? '▼' : '▲';
+ });
+
+ document.getElementById('ability-btn').addEventListener('click', () => {
+ sfx.init(); sfx.playTap();
+ renderStatsUI();
+ document.getElementById('title-screen').classList.add('hidden');
+ document.getElementById('ability-screen').classList.remove('hidden');
+ });
+ document.getElementById('close-ability-btn').addEventListener('click', () => {
+ sfx.init(); sfx.playTap();
+ document.getElementById('ability-screen').classList.add('hidden');
+ document.getElementById('title-screen').classList.remove('hidden');
+ });
+
  document.getElementById('custom-btn').addEventListener('click', () => {
  sfx.init(); sfx.playTap();
  renderCustomModal();
@@ -1648,6 +1968,7 @@
  });
  document.getElementById('close-custom-btn').addEventListener('click', () => {
  sfx.init(); sfx.playTap();
+ document.getElementById('ability-screen').classList.add('hidden');
  document.getElementById('custom-screen').classList.add('hidden');
  document.getElementById('title-screen').classList.remove('hidden');
  });
@@ -1808,7 +2129,7 @@
 
  goalZ = Math.round(20 + Math.min(16, shotNumber * 1.1) + Math.random() * 4);
  spotX = (Math.random() - 0.5) * Math.min(9.0, 3.0 + shotNumber * 0.5);
- windX = shotNumber >= 4 ? Math.round(((Math.random() - 0.5) * 4.4) * 10) / 10 : 0;
+ windX = shotNumber >= 4 ? Math.round(((Math.random() - 0.5) * 4.8) * 10) / 10 : 0;
 
  cam.x = spotX * 1.12;
  cam.y = 2.05;
@@ -1844,7 +2165,8 @@
  const ratio = wallZ / goalZ;
  const lineX = spotX * (1 - ratio);
  const wallShift = spotX >= 0 ? -0.45 : 0.45;
- const wallCount = Math.min(5, 2 + Math.floor((shotNumber + 1) / 3));
+ const baseWallCount = Math.min(5, 2 + Math.floor((shotNumber + 1) / 3));
+ const wallCount = Math.max(1, baseWallCount - (kickerConfig.wallMinusSkill ? 1 : 0));
  wallPlayers = [];
  wallJumpY = 0;
  wallJumpTimer = 0;
@@ -1878,10 +2200,11 @@
  };
 
  const footTxt = kickerConfig.foot === 'left' ? '左足' : '右足';
+ const windArrow = windX > 0.1 ? '→' : windX < -0.1 ? '←' : '';
  document.getElementById('stage-clock').textContent = `SHOT ${shotNumber} // KICKER #${kickerConfig.number} (${footTxt})`;
  document.getElementById('gk-rank').textContent = `VS ${currentGK.rank} GUARDIAN`;
  document.getElementById('gk-title').textContent = currentGK.title;
- document.getElementById('stage-meta').innerHTML = `DIST: ${goalZ}m | GOALS: <span id="hud-goals">${goalsCount}</span> | WIND: ${windX >= 0 ? '+' : ''}${windX}m/s`;
+ document.getElementById('stage-meta').innerHTML = `DIST: ${goalZ}m | GOALS: <span id="hud-goals">${goalsCount}</span> | WIND: ${windArrow}${Math.abs(windX).toFixed(1)}m/s`;
  updateHUD();
 
  swipeGuideEl.style.display = 'block';
@@ -1929,27 +2252,36 @@
  const speedMs = (s.speedKmh / 3.6) * 1.05;
  const flightTime = goalZ / speedMs;
 
- ball.ax = s.ax + windX * 0.45;
+ // Apply Mental Wind Resistance & Accuracy Spread
+ const mentalLv = kickerConfig.stats.mental;
+ const windResist = 1 - mentalLv * 0.17; // Lv5 -> only 15% wind effect
+ ball.ax = s.ax + windX * 0.55 * windResist;
  ball.ay = s.ay;
 
+ const accLv = kickerConfig.stats.accuracy;
+ const spreadX = (5 - accLv) * 0.16;
+ const spreadY = (5 - accLv) * 0.11;
+ const finalTargetX = s.targetX + (Math.random() - 0.5) * 2 * spreadX;
+ const finalTargetY = Math.max(0.11, s.targetY + (Math.random() - 0.5) * 2 * spreadY);
+
+ const curveLv = kickerConfig.stats.curve;
+ const curveWobbleMult = 0.75 + curveLv * 0.12;
  if (s.style === 'KNUCKLE') {
  ball.wobbleFreq = 19;
- ball.wobbleAmp = 2.6;
+ ball.wobbleAmp = 2.4 * curveWobbleMult;
  ball.wobblePhase = Math.random() * Math.PI * 2;
  } else if (s.style === 'BULLET') {
  ball.wobbleFreq = 14;
- ball.wobbleAmp = 0.5;
+ ball.wobbleAmp = 0.45;
  ball.wobblePhase = Math.random() * Math.PI * 2;
  } else {
  ball.wobbleFreq = 0;
  ball.wobbleAmp = 0;
  }
 
- // Exact ballistic solver so the ball finishes at (s.targetX, s.targetY, goalZ)
- // while automatically launching into the early bulge direction!
  ball.vz = speedMs;
- ball.vx = (s.targetX - ball.x - 0.5 * ball.ax * flightTime * flightTime) / flightTime;
- ball.vy = (s.targetY - ball.y - 0.5 * ball.ay * flightTime * flightTime) / flightTime;
+ ball.vx = (finalTargetX - ball.x - 0.5 * ball.ax * flightTime * flightTime) / flightTime;
+ ball.vy = (finalTargetY - ball.y - 0.5 * ball.ay * flightTime * flightTime) / flightTime;
 
  if (s.style === 'GROUNDER' || Math.random() < 0.78) wallJumpTimer = 0.01;
 
@@ -2009,6 +2341,19 @@
  combo++;
  if (combo > maxCombo) maxCombo = combo;
  goalsCount++;
+ const prevPts = getTotalAvailablePoints();
+ careerGoals++;
+ try { localStorage.setItem(STORAGE_CAREER_GOALS_KEY, String(careerGoals)); } catch (e) {}
+ const newPts = getTotalAvailablePoints();
+ if (newPts > prevPts) {
+ floatingTexts.push({
+ x: ball.x, y: ball.y + 0.95, z: goalZ,
+ text: `🔓 ABILITY +1 PT! (計${newPts}pt)`,
+ color: '#ffe600',
+ life: 1.7, maxLife: 1.7
+ });
+ updateKickerSummaryUI();
+ }
  if (ball.speedKmh > maxSpeedGoal) maxSpeedGoal = ball.speedKmh;
 
  let basePts = 1000;
@@ -2023,7 +2368,8 @@
  const isCorner = Math.abs(ball.x) > GOAL_W * 0.34 && ball.y > GOAL_H * 0.62;
  if (isCorner) basePts += 500;
 
- const totalAdded = (basePts + Math.round(ball.speedKmh * 3)) * combo;
+ const mentalMult = 1 + kickerConfig.stats.mental * 0.08; // up to 1.40x
+ const totalAdded = Math.round((basePts + Math.round(ball.speedKmh * 3)) * combo * mentalMult);
  score += totalAdded;
 
  const label = ball.hitTarget ? 'BULLSEYE GOAL!' : isCorner ? 'TOP CORNER GOAL!' : 'GOAL!!';
@@ -2149,6 +2495,12 @@
  bottomPrompt.style.display = 'none';
  tacticalBanner.classList.remove('active');
 
+ if (score > bestScoreEver) {
+ bestScoreEver = score;
+ try { localStorage.setItem(STORAGE_BEST_KEY, String(bestScoreEver)); } catch (e) {}
+ updateKickerSummaryUI();
+ }
+
  const rankTitle = getRankTitle(score, goalsCount);
  const footTxt = kickerConfig.foot === 'left' ? '左足' : '右足';
  document.getElementById('final-score').textContent = `${score.toLocaleString()} pts`;
@@ -2201,7 +2553,7 @@
  { k: 'GOALS', v: `${goalsCount} 本` },
  { k: 'MAX SPEED', v: `${maxSpeedGoal} km/h` },
  { k: 'MAX COMBO', v: `${maxCombo} 連続` },
- { k: 'JERSEY / FOOT', v: `#${kickerConfig.number} (${kickerConfig.foot === 'left' ? '左' : '右'})` }
+ { k: 'BUILD', v: `P${kickerConfig.stats.power} C${kickerConfig.stats.curve} A${kickerConfig.stats.accuracy} V${kickerConfig.stats.vision} M${kickerConfig.stats.mental}` }
  ];
  stats.forEach((st, i) => {
  const bx = 34 + (i % 2) * 210;
@@ -2215,7 +2567,7 @@
  g.font = '700 11px "Orbitron", sans-serif';
  g.fillText(st.k, bx + 12, by + 24);
  g.fillStyle = '#00f3ff';
- g.font = '900 20px "Orbitron", "Noto Sans JP", sans-serif';
+ g.font = '900 18px "Orbitron", "Noto Sans JP", sans-serif';
  g.fillText(st.v, bx + 12, by + 54, 172);
  });
 
@@ -2777,16 +3129,13 @@
  const lean = kickerAnim.kickPose > 0 ? plantSide * 0.22 : kickerAnim.progress * 0.08 * plantSide;
  ctx.rotate(lean);
 
- // Ground shadow & neon aura ring
  ctx.fillStyle = 'rgba(0, 243, 255, 0.22)';
  ctx.beginPath(); ctx.ellipse(0, 0, w * 0.82, w * 0.24, 0, 0, Math.PI * 2); ctx.fill();
 
- // Legs & Cyber High Socks
  const plantX = plantSide * w * 0.22;
  const kickFootX = kickerAnim.kickPose > 0 ? kickSide * w * 0.46 : kickSide * w * 0.22;
  const kickFootY = kickerAnim.kickPose > 0 ? -h * 0.16 : 0;
 
- // Skin thighs
  ctx.strokeStyle = '#e2e8f0';
  ctx.lineWidth = Math.max(3, w * 0.20);
  ctx.lineCap = 'round';
@@ -2797,7 +3146,6 @@
  ctx.lineTo((kickSide * w * 0.18 + kickFootX) * 0.5, (-h * 0.34 + kickFootY) * 0.5);
  ctx.stroke();
 
- // High Socks with Neon Top Band
  ctx.strokeStyle = skin.secondary;
  ctx.lineWidth = Math.max(3.2, w * 0.21);
  ctx.beginPath();
@@ -2814,7 +3162,6 @@
  ctx.lineTo(plantX + w * 0.10, -h * 0.16);
  ctx.stroke();
 
- // Boots (Dominant foot glows brighter!)
  ctx.fillStyle = '#1e293b';
  ctx.strokeStyle = '#94a3b8';
  ctx.lineWidth = 1.5;
@@ -2826,7 +3173,6 @@
  ctx.beginPath(); ctx.ellipse(kickFootX, kickFootY, w * 0.16, w * 0.09, kickerAnim.kickPose > 0 ? 0.3 : 0, 0, Math.PI * 2); ctx.fill();
  ctx.shadowBlur = 0;
 
- // Shorts with side neon stripes
  ctx.fillStyle = '#090f1d';
  ctx.strokeStyle = skin.primary;
  ctx.lineWidth = 1.5;
@@ -2837,7 +3183,6 @@
  ctx.fillRect(-w * 0.42, -h * 0.48, w * 0.08, h * 0.16);
  ctx.fillRect(w * 0.34, -h * 0.48, w * 0.08, h * 0.16);
 
- // Arms & Sleeves (Raglan + Neon Cuffs)
  const armRaise = kickerAnim.kickPose > 0 ? -h * 0.14 : 0;
  ctx.strokeStyle = skin.secondary;
  ctx.lineWidth = Math.max(3, w * 0.19);
@@ -2848,7 +3193,6 @@
  ctx.lineTo(w * 0.78, -h * 0.62 - armRaise * 0.4);
  ctx.stroke();
 
- // Sleeve neon cuffs
  ctx.strokeStyle = skin.primary;
  ctx.lineWidth = Math.max(2, w * 0.07);
  ctx.beginPath();
@@ -2858,7 +3202,6 @@
  ctx.lineTo(w * 0.78, -h * 0.62 - armRaise * 0.4);
  ctx.stroke();
 
- // Torso Jersey Base (Tailored Athletic Cut)
  const jTop = -h * 0.85;
  const jBot = -h * 0.48;
  const jH = jBot - jTop;
@@ -2873,7 +3216,6 @@
  ctx.fill();
  ctx.clip();
 
- // Uniform Design Pattern
  ctx.fillStyle = skin.primary;
  ctx.strokeStyle = skin.primary;
  if (kickerConfig.pattern === 'stripe') {
@@ -2915,7 +3257,6 @@
  }
  ctx.globalAlpha = 1;
 
- // Shoulder Neon Piping & Collar Trim
  ctx.strokeStyle = skin.primary;
  ctx.lineWidth = Math.max(1.8, w * 0.06);
  ctx.beginPath();
@@ -2926,7 +3267,6 @@
  ctx.stroke();
  ctx.restore();
 
- // Jersey Outer Neon Outline
  ctx.strokeStyle = skin.primary;
  ctx.lineWidth = 1.8;
  ctx.beginPath();
@@ -2937,17 +3277,14 @@
  ctx.closePath();
  ctx.stroke();
 
- // Cyber Collar
  ctx.fillStyle = skin.primary;
  ctx.beginPath();
  ctx.roundRect(-w * 0.16, jTop - jH * 0.03, w * 0.32, jH * 0.10, 3);
  ctx.fill();
 
- // Nameplate Neon Bar above Number
  ctx.fillStyle = skin.accent || '#ffffff';
  ctx.fillRect(-w * 0.22, jTop + jH * 0.18, w * 0.44, Math.max(2, jH * 0.07));
 
- // 3D Shadowed Jersey Number
  const numSize = Math.max(11, Math.round(h * 0.21));
  ctx.font = `900 ${numSize}px "Orbitron", sans-serif`;
  ctx.textAlign = 'center';
@@ -2959,14 +3296,12 @@
  ctx.fillStyle = skin.primary;
  ctx.fillText(String(kickerConfig.number), 0, numY);
 
- // Head & Styled Cyber Hair
  const headY = -h * 0.94;
  const headR = w * 0.24;
  ctx.fillStyle = '#e2e8f0';
  ctx.beginPath(); ctx.arc(0, headY, headR, 0, Math.PI * 2); ctx.fill();
  ctx.fillStyle = '#1e293b';
  ctx.beginPath(); ctx.arc(0, headY - headR * 0.1, headR * 1.08, Math.PI * 0.85, Math.PI * 2.15); ctx.fill();
- // Neon headband accent
  ctx.strokeStyle = skin.primary;
  ctx.lineWidth = Math.max(1.5, headR * 0.22);
  ctx.beginPath(); ctx.moveTo(-headR * 0.98, headY - headR * 0.22); ctx.lineTo(headR * 0.98, headY - headR * 0.22); ctx.stroke();
@@ -3030,23 +3365,27 @@
  const color = liveAnalysis ? (styleColors[liveAnalysis.style] || skin.primary) : skin.primary;
 
  ctx.save();
- // 3D Trajectory Preview (first 65% of flight so it feels faithful without spoiling everything)
- if (liveAnalysis) {
+ // 3D Trajectory Preview controlled by Vision Lv (0..5)
+ const visionLv = kickerConfig.stats.vision;
+ const previewFrac = [0, 0.25, 0.42, 0.60, 0.78, 0.98][visionLv] || 0;
+ if (liveAnalysis && previewFrac > 0) {
  const speedMs = (liveAnalysis.speedKmh / 3.6) * 1.05;
  const flightTime = goalZ / speedMs;
- const ax = liveAnalysis.ax + windX * 0.45;
+ const windResist = 1 - kickerConfig.stats.mental * 0.17;
+ const ax = liveAnalysis.ax + windX * 0.55 * windResist;
  const ay = liveAnalysis.ay;
  const vx = (liveAnalysis.targetX - ball.x - 0.5 * ax * flightTime * flightTime) / flightTime;
  const vy = (liveAnalysis.targetY - ball.y - 0.5 * ay * flightTime * flightTime) / flightTime;
 
  ctx.strokeStyle = color;
- ctx.globalAlpha = 0.55;
+ ctx.globalAlpha = 0.58;
  ctx.lineWidth = 3;
  ctx.setLineDash([7, 7]);
  ctx.beginPath();
  let started = false;
- for (let step = 0; step <= 14; step++) {
- const t = (step / 14) * flightTime * 0.72;
+ const steps = 16;
+ for (let step = 0; step <= steps; step++) {
+ const t = (step / steps) * flightTime * previewFrac;
  const px = ball.x + vx * t + 0.5 * ax * t * t;
  const py = Math.max(0.11, ball.y + vy * t + 0.5 * ay * t * t);
  const pz = ball.z + speedMs * t;
@@ -3060,7 +3399,7 @@
  ctx.globalAlpha = 1;
  }
 
- // Finger / Mouse Drawn Path
+ // Drawn Finger / Mouse Path
  ctx.strokeStyle = color;
  ctx.shadowColor = color;
  ctx.shadowBlur = isMobilePerf ? 0 : 12;
