@@ -58,6 +58,10 @@
  display: block;
  width: 100%;
  height: 100%;
+ touch-action: none;
+ }
+ button, input, a, .overlay-screen, .custom-card, .ach-list, .result-panel {
+ touch-action: manipulation;
  }
 
  .scanlines {
@@ -3787,6 +3791,25 @@
  render();
  requestAnimationFrame(gameLoop);
  }
+
+ // iOS Safari double-tap & pinch zoom prevention
+ let lastTouchEndAt = 0;
+ document.addEventListener('touchend', (e) => {
+ const now = Date.now();
+ if (now - lastTouchEndAt <= 320) {
+ const t = e.target;
+ if (!t || !t.closest('button, a, input, label')) {
+ e.preventDefault();
+ }
+ }
+ lastTouchEndAt = now;
+ }, { passive: false });
+ document.addEventListener('dblclick', (e) => {
+ e.preventDefault();
+ }, { passive: false });
+ document.addEventListener('gesturestart', (e) => {
+ e.preventDefault();
+ }, { passive: false });
 
  resizeCanvas();
  requestAnimationFrame(gameLoop);
