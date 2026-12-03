@@ -2327,6 +2327,10 @@
  ball.trail = f0.trail.map(p => ({ ...p }));
  gk.x = f0.gkX; gk.y = f0.gkY;
  wallJumpY = f0.wallJumpY;
+ if (f0.kickerX !== undefined) {
+ kickerAnim.x = f0.kickerX; kickerAnim.z = f0.kickerZ;
+ kickerAnim.progress = f0.kickerProgress; kickerAnim.kickPose = f0.kickerPose;
+ }
  particles = [];
  shockwaves = [];
  floatingTexts = [];
@@ -2708,6 +2712,10 @@
  trail: ball.trail.map(p => ({ ...p })),
  gkX: gk.x, gkY: gk.y,
  wallJumpY,
+ kickerX: kickerAnim.x,
+ kickerZ: kickerAnim.z,
+ kickerProgress: kickerAnim.progress,
+ kickerPose: kickerAnim.kickPose,
  impactFlash
  };
  replayFrames.push(frameObj);
@@ -2943,7 +2951,7 @@
  setTimeout(() => { btn.textContent = '📹 動画を保存'; }, 1800);
  };
  recorder.start(100);
- const durationMs = Math.min(3800, Math.max(1200, (bestGoalSnapshot.frames.length / 0.52) * 16.6));
+ const durationMs = Math.min(5500, Math.max(1500, (bestGoalSnapshot.frames.length / 0.52) * 16.6));
  setTimeout(() => {
  if (recorder.state !== 'inactive') recorder.stop();
  if (gameState === 'BEST_REPLAY') {
@@ -2980,6 +2988,10 @@
  ball.trail = f0.trail.map(p => ({ ...p }));
  gk.x = f0.gkX; gk.y = f0.gkY;
  wallJumpY = f0.wallJumpY;
+ if (f0.kickerX !== undefined) {
+ kickerAnim.x = f0.kickerX; kickerAnim.z = f0.kickerZ;
+ kickerAnim.progress = f0.kickerProgress; kickerAnim.kickPose = f0.kickerPose;
+ }
  bottomPrompt.textContent = '⏺ RECORDING REPLAY...';
 
  try {
@@ -3069,8 +3081,10 @@
  kickerAnim.progress = t;
  kickerAnim.x = kickerAnim.startX + (ball.x - kickerAnim.startX) * t * 0.82;
  kickerAnim.z = kickerAnim.startZ + (ball.z - kickerAnim.startZ) * t * 0.82;
+ recordReplayFrame();
  if (stateTimer >= phaseDuration) {
  kickerAnim.kickPose = 1;
+ recordReplayFrame();
  launchShot();
  }
  } else if (gameState === 'FLIGHT') {
@@ -3213,6 +3227,10 @@
  ball.trail = f.trail;
  gk.x = f.gkX; gk.y = f.gkY;
  wallJumpY = f.wallJumpY;
+ if (f.kickerX !== undefined) {
+ kickerAnim.x = f.kickerX; kickerAnim.z = f.kickerZ;
+ kickerAnim.progress = f.kickerProgress; kickerAnim.kickPose = f.kickerPose;
+ }
  if (f.impactFlash) {
  const skin = getActiveSkin();
  shockwaves.push({ x: ball.x, y: ball.y, z: ball.z, radius: 0.2, maxRadius: 2.2, color: skin.primary, life: 0.45, maxLife: 0.45 });
